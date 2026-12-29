@@ -1,0 +1,75 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#360503">
+  <title>AI Golden Prosperity Bag · Pavilion Bukit Jalil</title>
+  <link rel="stylesheet" href="{% static 'fortune/screen.css' %}?v=5">
+  {% if campaign.is_open %}
+    <script type="module" src="{% static 'fortune/screen.js' %}?v=5"></script>
+    <link rel="preload" as="image" href="{% static 'fortune/bag-burst.webp' %}">
+  {% endif %}
+</head>
+<body>
+  <main class="game">
+    <header class="venue">PAVILION <small>BUKIT JALIL</small></header>
+    <ol class="steps" aria-label="Fortune draw">
+      <li class="step active" id="step-open" aria-labelledby="open-title">
+        <div class="screen-title"><h1 id="open-title">AI Golden Prosperity Bag</h1></div>
+        <div class="controls">
+          {% if campaign.is_open %}
+            <button type="button" id="open" class="gold">Tap to Win</button>
+            <button type="button" class="secondary" id="motion" hidden>Enable shake</button>
+          {% else %}
+            <p class="closed">The draw is closed. Campaign dates are {{ campaign.starts_on|date:"j M" }} – {{ campaign.ends_on|date:"j M Y" }}.</p>
+          {% endif %}
+        </div>
+      </li>
+      <li class="step" id="step-choice" aria-labelledby="choice-title" hidden>
+        <div class="screen-title"><h2 id="choice-title">Choose Your Fortune</h2></div>
+        <div class="controls choices">
+          <button class="gold" data-kind="coins">Coins</button>
+          <span class="or">OR</span>
+          <button class="gold" data-kind="ang-pao">Ang Pao</button>
+        </div>
+      </li>
+      <li class="step" id="step-phone" aria-labelledby="phone-title" hidden>
+        <div class="screen-title"><h2 id="phone-title">Enter Your Mobile Number</h2></div>
+        <form id="entry" autocomplete="off">
+          <p class="hint" id="hint">{% if share_demo %}Demo only. Enter <strong>10 000 0000</strong> after +60.{% else %}Use the same number at the voucher desk.{% endif %}</p>
+          <div class="display">
+            <span>+60</span>
+            <output id="masked" aria-label="Masked mobile number" aria-live="off"></output>
+            <button type="button" id="erase" aria-label="Delete last digit">⌫</button>
+          </div>
+          <div class="keypad" aria-label="Number pad">
+            {% for digit in "123456789" %}<button type="button" data-digit="{{ digit }}">{{ digit }}</button>{% endfor %}
+            <button type="button" id="clear">Clear</button>
+            <button type="button" data-digit="0">0</button>
+            <button type="button" id="cancel">Cancel</button>
+          </div>
+          <p id="feedback" role="alert"></p>
+          <button type="submit" class="gold" id="draw">Reveal Voucher</button>
+        </form>
+      </li>
+      <li class="step" id="step-voucher" aria-labelledby="voucher-title" hidden>
+        <div class="screen-title"><h2 id="voucher-title">Your Fortune Is In</h2></div>
+        <div class="ticket">
+          <span class="bow" aria-hidden="true"></span>
+          <strong>Cash Voucher</strong>
+          <span class="amount" id="amount"></span>
+          <p class="hint">{% if share_demo %}Sample voucher for demonstration only.{% else %}Give your mobile number to the event team to collect your voucher.{% endif %}</p>
+        </div>
+        <div class="controls">
+          <button class="gold" id="next" type="button">Done</button>
+        </div>
+      </li>
+    </ol>
+    <p class="status" id="status" role="status"></p>
+    <footer><span>{% if share_demo %}Campaign demo{% else %}One play per mobile number{% endif %}</span>Presented by <strong>Zhou Liu Fu</strong></footer>
+  </main>
+  {{ bootstrap|json_script:"fortune-bootstrap" }}
+</body>
+</html>

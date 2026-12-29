@@ -1,0 +1,49 @@
+{% extends "admin/base_site.html" %}
+{% block title %}Voucher lookup · Pavilion Bukit Jalil{% endblock %}
+{% block branding %}<h1>Pavilion Bukit Jalil · Voucher desk</h1>{% endblock %}
+{% block nav-sidebar %}{% endblock %}
+{% block breadcrumbs %}{% endblock %}
+{% block content %}
+<div style="max-width: 40rem; margin: 1em auto">
+  <h1>Check a voucher</h1>
+  <form method="post" autocomplete="off">
+    {% csrf_token %}
+    <div class="form-row">
+      <label for="campaign">Campaign</label>
+      <select name="campaign" id="campaign">
+        {% for item in campaigns %}<option value="{{ item.code }}" {% if item == selected %}selected{% endif %}>{{ item.code }} · {{ item.mall }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="form-row">
+      <label for="phone">Mobile number</label>
+      <input type="password" id="phone" name="phone" autocomplete="new-password" inputmode="tel" required maxlength="24">
+      <input type="submit" value="Look up">
+    </div>
+  </form>
+  {% if error %}<p class="errornote">{{ error }}</p>{% endif %}
+  {% if record %}
+  <div class="module" aria-live="polite">
+    <h2>{% if confirmed %}Handover recorded{% elif record.collected_at %}Already collected{% else %}Pending handover{% endif %}</h2>
+    <table style="width:100%">
+      <tr><th>Campaign</th><td>{{ selected.code }}</td></tr>
+      <tr><th>Voucher</th><td>RM {{ record.awarded_amount }} · {{ record.voucher.get_kind_display }}</td></tr>
+      <tr><th>Draw</th><td>{{ record.serial }} · {{ record.kiosk.name }}</td></tr>
+      <tr><th>Drawn at</th><td>{{ record.drawn_at|date:"j M Y, H:i:s" }} MYT</td></tr>
+      {% if record.collected_at %}
+        <tr><th>Collected</th><td>{{ record.collected_at|date:"j M Y, H:i:s" }} MYT · {{ record.collected_by.get_username }}</td></tr>
+      {% endif %}
+    </table>
+    {% if not record.collected_at and perms.fortune.change_voucherdraw %}
+      <form method="post" autocomplete="off">
+        {% csrf_token %}
+        <input type="hidden" name="campaign" value="{{ selected.code }}">
+        <input type="hidden" name="handover" value="{{ record.reference }}">
+        <p>Check that the shopper controls this number before handing over the voucher.</p>
+        <button class="button" type="submit">Confirm handover of RM {{ record.awarded_amount }}</button>
+      </form>
+    {% endif %}
+    <p><a href="{% url 'fortune-staff' %}">Clear result</a></p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
