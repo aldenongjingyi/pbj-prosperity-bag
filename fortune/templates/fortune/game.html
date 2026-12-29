@@ -6,9 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#360503">
   <title>AI Golden Prosperity Bag · Pavilion Bukit Jalil</title>
-  <link rel="stylesheet" href="{% static 'fortune/screen.css' %}?v=6">
+  <link rel="stylesheet" href="{% static 'fortune/screen.css' %}?v=7">
   {% if campaign.is_open %}
-    <script type="module" src="{% static 'fortune/screen.js' %}?v=6"></script>
+    <script type="module" src="{% static 'fortune/screen.js' %}?v=7"></script>
     <link rel="preload" as="image" href="{% static 'fortune/bag-burst.webp' %}">
   {% endif %}
 </head>
@@ -18,9 +18,16 @@
     <ol class="steps" aria-label="Fortune draw">
       <li class="step active" id="step-open" aria-labelledby="open-title">
         <div class="screen-title"><h1 id="open-title">AI Golden Prosperity Bag</h1></div>
+        {% if campaign.is_open %}
+          <div class="bags" role="group" aria-label="Choose a prosperity bag">
+            {% for position in "123" %}
+              <button class="bag" type="button" aria-label="Prosperity bag {{ position }}"></button>
+            {% endfor %}
+          </div>
+        {% endif %}
         <div class="controls">
           {% if campaign.is_open %}
-            <button type="button" id="open" class="gold">Tap to Win</button>
+            <button type="button" id="open" class="gold">Tap a Bag to Win</button>
             <button type="button" class="secondary" id="motion" hidden>Enable shake</button>
           {% else %}
             <p class="closed">The draw is closed. Campaign dates are {{ campaign.starts_on|date:"j M" }} – {{ campaign.ends_on|date:"j M Y" }}.</p>

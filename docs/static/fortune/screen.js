@@ -18,6 +18,7 @@ let attempt;
 let pending;
 let timer;
 let openTimer;
+const bags = [...welcome.querySelectorAll('.bag')];
 
 for (const celebration of document.querySelectorAll('.celebration')) {
   const isBagBurst = celebration.parentElement.id === 'step-choice';
@@ -66,6 +67,7 @@ function updateDigits(value) {
 
 function reset() {
   clearTimeout(openTimer);
+  bags.forEach(bag => bag.classList.remove('chosen'));
   openTimer = undefined;
   pending?.abort();
   pending = null;
@@ -77,12 +79,13 @@ function reset() {
   activate('open');
 }
 
-function start() {
+function start(bag = bags[1]) {
   if (phase !== 'open' || openTimer !== undefined) return;
   if (reducedMotion.matches) {
     activate('choice', choices[0]);
     return;
   }
+  bag.classList.add('chosen');
   welcome.classList.add('opening');
   openTimer = setTimeout(() => {
     openTimer = undefined;
@@ -90,7 +93,10 @@ function start() {
   }, 420);
 }
 
-open.addEventListener('click', start);
+open.addEventListener('click', () => start());
+for (const bag of bags) {
+  bag.addEventListener('click', () => start(bag));
+}
 next.addEventListener('click', reset);
 document.querySelector('#cancel').addEventListener('click', reset);
 window.addEventListener('pagehide', reset);

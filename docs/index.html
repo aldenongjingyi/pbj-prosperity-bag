@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#360503">
   <title>AI Golden Prosperity Bag · Pavilion Bukit Jalil</title>
-  <link rel="stylesheet" href="./static/fortune/screen.css?v=6">
+  <link rel="stylesheet" href="./static/fortune/screen.css?v=7">
 
-    <script type="module" src="./static/fortune/screen.js?v=6"></script>
+    <script type="module" src="./static/fortune/screen.js?v=7"></script>
     <link rel="preload" as="image" href="./static/fortune/bag-burst.webp">
 
 </head>
@@ -17,9 +17,20 @@
     <ol class="steps" aria-label="Fortune draw">
       <li class="step active" id="step-open" aria-labelledby="open-title">
         <div class="screen-title"><h1 id="open-title">AI Golden Prosperity Bag</h1></div>
+
+          <div class="bags" role="group" aria-label="Choose a prosperity bag">
+
+              <button class="bag" type="button" aria-label="Prosperity bag 1"></button>
+
+              <button class="bag" type="button" aria-label="Prosperity bag 2"></button>
+
+              <button class="bag" type="button" aria-label="Prosperity bag 3"></button>
+
+          </div>
+
         <div class="controls">
 
-            <button type="button" id="open" class="gold">Tap to Win</button>
+            <button type="button" id="open" class="gold">Tap a Bag to Win</button>
             <button type="button" class="secondary" id="motion" hidden>Enable shake</button>
 
         </div>
