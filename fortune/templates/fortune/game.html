@@ -6,9 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#360503">
   <title>AI Golden Prosperity Bag · Pavilion Bukit Jalil</title>
-  <link rel="stylesheet" href="{% static 'fortune/screen.css' %}?v=5">
+  <link rel="stylesheet" href="{% static 'fortune/screen.css' %}?v=6">
   {% if campaign.is_open %}
-    <script type="module" src="{% static 'fortune/screen.js' %}?v=5"></script>
+    <script type="module" src="{% static 'fortune/screen.js' %}?v=6"></script>
     <link rel="preload" as="image" href="{% static 'fortune/bag-burst.webp' %}">
   {% endif %}
 </head>
@@ -28,6 +28,7 @@
         </div>
       </li>
       <li class="step" id="step-choice" aria-labelledby="choice-title" hidden>
+        <div class="celebration" aria-hidden="true"></div>
         <div class="screen-title"><h2 id="choice-title">Choose Your Fortune</h2></div>
         <div class="controls choices">
           <button class="gold" data-kind="coins">Coins</button>
@@ -55,6 +56,7 @@
         </form>
       </li>
       <li class="step" id="step-voucher" aria-labelledby="voucher-title" hidden>
+        <div class="celebration" aria-hidden="true"></div>
         <div class="screen-title"><h2 id="voucher-title">Your Fortune Is In</h2></div>
         <div class="ticket">
           <span class="bow" aria-hidden="true"></span>

@@ -8,6 +8,8 @@ const masked = document.querySelector('#masked');
 const feedback = document.querySelector('#feedback');
 const next = document.querySelector('#next');
 const status = document.querySelector('#status');
+const welcome = document.querySelector('#step-open');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 let phase = 'open';
 let digits = '';
@@ -15,6 +17,24 @@ let kind;
 let attempt;
 let pending;
 let timer;
+let openTimer;
+
+for (const celebration of document.querySelectorAll('.celebration')) {
+  const isBagBurst = celebration.parentElement.id === 'step-choice';
+  for (let index = 0; index < 18; index++) {
+    const piece = document.createElement('span');
+    const angle = index * Math.PI / 9;
+    const distance = 55 + (index % 3) * 16;
+    piece.className = isBagBurst
+      ? ['coin', 'envelope', 'spark'][index % 3]
+      : 'spark';
+    piece.style.setProperty('--x', (Math.cos(angle) * distance / 100).toFixed(3));
+    piece.style.setProperty('--y', (Math.sin(angle) * distance / 100).toFixed(3));
+    piece.style.setProperty('--spin', index % 2 === 0 ? '210deg' : '-210deg');
+    piece.style.setProperty('--delay', `${(index % 5) * 25}ms`);
+    celebration.append(piece);
+  }
+}
 
 function resetTimer() {
   clearTimeout(timer);
@@ -26,7 +46,7 @@ function resetTimer() {
 function activate(step, focus) {
   phase = step;
   const previous = document.querySelector('.step.active');
-  previous.classList.remove('active');
+  previous.classList.remove('active', 'opening');
   previous.hidden = true;
   const current = document.querySelector('#step-' + step);
   current.hidden = false;
@@ -45,6 +65,8 @@ function updateDigits(value) {
 }
 
 function reset() {
+  clearTimeout(openTimer);
+  openTimer = undefined;
   pending?.abort();
   pending = null;
   reveal.disabled = false;
@@ -56,7 +78,16 @@ function reset() {
 }
 
 function start() {
-  if (phase === 'open') activate('choice', choices[0]);
+  if (phase !== 'open' || openTimer !== undefined) return;
+  if (reducedMotion.matches) {
+    activate('choice', choices[0]);
+    return;
+  }
+  welcome.classList.add('opening');
+  openTimer = setTimeout(() => {
+    openTimer = undefined;
+    activate('choice', choices[0]);
+  }, 420);
 }
 
 open.addEventListener('click', start);
@@ -64,7 +95,7 @@ next.addEventListener('click', reset);
 document.querySelector('#cancel').addEventListener('click', reset);
 window.addEventListener('pagehide', reset);
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden && phase !== 'open') reset();
+  if (document.hidden && (phase !== 'open' || openTimer !== undefined)) reset();
 });
 
 if (window.DeviceMotionEvent && matchMedia('(pointer: coarse)').matches && window.isSecureContext) {

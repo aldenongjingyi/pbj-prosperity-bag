@@ -207,11 +207,115 @@ footer span::after { content: '✦'; margin: 0 .7em; }
   .gold { min-height: 36px; font-size: 17px; }
   footer { bottom: 1%; font-size: 10px; }
 }
+.celebration { display: none; }
 @media (prefers-reduced-motion: no-preference) {
-  #step-choice.active::before { animation: burst .55s ease-out both; }
-  .ticket { animation: reveal .4s ease-out both; }
-  @keyframes burst { from { scale: .8; filter: brightness(1.7); } to { scale: 1; } }
-  @keyframes reveal { from { opacity: 0; transform: translateY(18px); } }
+  .celebration {
+    --radius: min(44vw, 44svh);
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .celebration span {
+    position: absolute;
+    left: 50%;
+    top: 52%;
+    opacity: 0;
+    width: clamp(14px, 4.2vmin, 64px);
+    aspect-ratio: 1;
+    animation: scatter 920ms cubic-bezier(.16, .62, .38, 1) var(--delay) both;
+  }
+  .celebration .coin {
+    border: 3px double #fff3a7;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 28%, #fff2b2, #ffc342 56%, #b9540d);
+    box-shadow: 0 0 10px #ffad55aa;
+  }
+  .coin::after {
+    content: '';
+    position: absolute;
+    inset: 34%;
+    background: #8a340b;
+    box-shadow: 0 0 0 1px #fff4b0;
+  }
+  #step-choice .celebration span { top: 47%; }
+  #step-choice .celebration::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 47%, #fff9ce, #ffb43766 18%, transparent 44%);
+    animation: flash 520ms ease-out both;
+  }
+  .celebration .envelope {
+    aspect-ratio: 3 / 4;
+    border: 1px solid #ffca67;
+    border-radius: 3px;
+    background: radial-gradient(circle at 50% 34%, #f7ba56 13%, transparent 15%), linear-gradient(140deg, #ff593a, #970e10);
+  }
+  .celebration .spark {
+    background: #ffda88;
+    clip-path: polygon(50% 0, 60% 39%, 100% 50%, 60% 61%, 50% 100%, 40% 61%, 0 50%, 40% 39%);
+  }
+  #step-open.active::before { animation: breathe 4.5s ease-in-out infinite; }
+  #step-open.opening::before { animation: unseal 420ms ease-in both; }
+  #step-choice.active::before { animation: burst 560ms cubic-bezier(.18, .7, .3, 1) both; }
+  #step-choice.active .controls { animation: arrive 320ms ease-out 180ms both; }
+  #step-phone.active #entry { animation: arrive 260ms ease-out both; }
+  #step-voucher.active .ticket {
+    animation: voucher-rise 640ms cubic-bezier(.18, .75, .22, 1) both;
+  }
+  #step-voucher.active .ticket::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(115deg, transparent 38%, #fff9cfaa 50%, transparent 62%) 100% 0 / 300% 100%;
+    animation: shine 850ms ease-in-out 360ms both;
+    pointer-events: none;
+  }
+  @keyframes shine { to { background-position: 0 0; } }
+  @keyframes flash { from { opacity: .9; } to { opacity: 0; } }
+  #step-voucher.active .amount { animation: amount-pop 420ms cubic-bezier(.2, .75, .33, 1) 180ms both; }
+  #step-voucher.active .celebration span { animation-delay: calc(190ms + var(--delay)); }
+  @keyframes breathe {
+    50% { transform: translateY(-1.1svh) scale(1.026); }
+  }
+  @keyframes unseal {
+    24% { transform: rotate(-3deg) scale(.94); }
+    52% { transform: rotate(3deg) scale(1.02); }
+    76% { transform: rotate(-1deg) scale(1.065); }
+    100% { transform: scale(.91); }
+  }
+  @keyframes burst {
+    0% { opacity: .45; transform: scale(.88); }
+    64% { opacity: 1; transform: scale(1.035); }
+    100% { transform: scale(1); }
+  }
+  @keyframes arrive {
+    from { opacity: 0; transform: translateY(12px); }
+  }
+  @keyframes voucher-rise {
+    0% { opacity: 0; transform: translateY(7svh) scale(.86); }
+    67% { opacity: 1; transform: translateY(-.6svh) scale(1.02); }
+    100% { transform: none; }
+  }
+  @keyframes amount-pop {
+    0% { opacity: 0; transform: scale(.73); }
+    65% { opacity: 1; transform: scale(1.09); }
+    100% { transform: none; }
+  }
+  @keyframes scatter {
+    from { transform: translate(-50%, -50%) scale(.3); }
+    16% { opacity: 1; }
+    45% {
+      transform: translate(calc(var(--radius) * var(--x) * .75), calc(var(--radius) * var(--y) * .75 - 8svh)) rotate(90deg);
+    }
+    60% { opacity: .88; }
+    to {
+      opacity: 0;
+      transform: translate(calc(var(--radius) * var(--x)), calc(var(--radius) * var(--y) + 4svh)) rotate(var(--spin)) scale(.45);
+    }
+  }
 }
 .hint, .closed, #feedback {
   margin: 0;
