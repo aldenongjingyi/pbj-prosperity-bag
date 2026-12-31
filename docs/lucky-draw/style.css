@@ -1,0 +1,129 @@
+:root {
+  font: 16px/1.5 system-ui, sans-serif;
+  color: #172239;
+  background: #f4f6fa;
+  --blue: #234dc5;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+button, input { font: inherit; }
+button { cursor: pointer; touch-action: manipulation; }
+button:focus-visible, input:focus-visible { outline: 3px solid #325edb; outline-offset: 3px; }
+.stage {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  text-align: center;
+}
+section { width: min(100%, 440px); }
+h1 { margin: 0; font-size: clamp(1.65rem, 4.4vmin, 2.8rem); line-height: 1.1; }
+.ball-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: min(56svh, 560px);
+  isolation: isolate;
+}
+.ball {
+  position: relative;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  width: min(57vw, 43svh, 390px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.shell {
+  position: absolute;
+  width: 100%;
+  height: 50%;
+  background: radial-gradient(ellipse at 29% 20%, #e7f8ff, #9bd8f9 18%, #4d8fea 50%, #284dae 90%);
+}
+.shell.top { top: 0; border-radius: 100% 100% 0 0 / 200% 200% 0 0; }
+.shell.bottom {
+  bottom: 0;
+  border-radius: 0 0 100% 100% / 0 0 200% 200%;
+  background: radial-gradient(ellipse at 39% 0%, #70aff0, #2d62c1 55%, #19336c);
+}
+.core {
+  position: relative;
+  color: #fff;
+  font-size: clamp(2rem, 10vmin, 6rem);
+  text-shadow: 0 0 18px #4384de;
+}
+.opened .top { transform: translateY(-23%) rotate(-15deg); }
+.opened .bottom { transform: translateY(23%) rotate(9deg); }
+.opened .core { color: #214ec3; text-shadow: 0 0 22px #84b9ff; }
+.burst { position: absolute; inset: 0; pointer-events: none; }
+.burst span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(5px, 1.5vmin, 14px);
+  aspect-ratio: 1;
+  border-radius: 30%;
+  background: #5c87eb;
+  opacity: 0;
+}
+#instruction { margin: 0; color: #435372; font-size: clamp(1rem, 2.5vmin, 1.4rem); }
+.result { display: grid; gap: 14px; }
+.ticket {
+  padding: 14px;
+  border: 1px solid #b4c5ec;
+  border-radius: 12px;
+  background: #e5edff;
+  display: grid;
+  color: #193d98;
+}
+.ticket strong { font-size: clamp(2rem, 7vmin, 3.9rem); line-height: 1.1; }
+form { display: grid; gap: 6px; text-align: left; }
+label { font-weight: 650; }
+.hint { margin: 0; color: #435372; font-size: .9rem; }
+.phone {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 10px;
+  border: 1px solid #9caecc;
+  background: #fff;
+  border-radius: 8px;
+}
+.phone input { min-width: 0; width: 100%; border: 0; padding: 6px 0; letter-spacing: .18em; }
+.phone button { border: 0; background: none; color: #234dc5; padding: 5px 9px; }
+.keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+.keypad button { min-height: 40px; border: 1px solid #cbd5e6; border-radius: 8px; background: #fff; color: #172239; }
+.keypad button:last-child { grid-column: 2; }
+.primary, .secondary {
+  min-height: 44px;
+  border: 0;
+  border-radius: 8px;
+  font-weight: 650;
+}
+.primary { background: var(--blue); color: white; }
+.secondary { color: var(--blue); background: transparent; justify-self: center; padding-inline: 15px; }
+#message { margin: 0; color: #28477f; text-align: center; }
+#message:empty { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .ball { transition: transform .25s ease; }
+  .ball:hover { transform: scale(1.04); }
+  .opened .shell { transition: transform .4s cubic-bezier(.16,.75,.32,1.25); }
+  .opened .burst span { animation: scatter .72s ease-out both; }
+  .revealing .ball { animation: shrink .32s ease-in both; }
+  .result .ticket { animation: reveal .42s cubic-bezier(.18,.75,.25,1.2) both; }
+  @keyframes scatter {
+    15% { opacity: 1; }
+    to { transform: translate(var(--x), var(--y)) rotate(130deg); opacity: 0; }
+  }
+  @keyframes shrink { to { transform: scale(.52); opacity: 0; } }
+  @keyframes reveal { from { transform: translateY(14px) scale(.8); opacity: 0; } }
+}
+@media (max-height: 690px) {
+  .stage { padding: 12px; }
+  .result { gap: 7px; }
+  .ticket { padding: 7px; }
+  .keypad button { min-height: 33px; }
+}
