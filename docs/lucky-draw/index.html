@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lucky Draw Demo</title>
-  <link rel="stylesheet" href="style.css">
+  <meta name="theme-color" content="#f3f1fc">
+  <link rel="stylesheet" href="style.css?v=2">
   <script type="module" src="draw.js"></script>
 </head>
 <body>
@@ -24,8 +25,11 @@
     <section id="result" class="result" hidden>
       <h1 id="voucher-title" tabindex="-1">You won a voucher</h1>
       <div class="ticket">
-        <span>Sample voucher</span>
-        <strong>RM 10</strong>
+        <div class="ticket-face">
+          <span>Sample voucher</span>
+          <strong>RM 10</strong>
+        </div>
+        <div class="ticket-stub" aria-hidden="true">✦</div>
       </div>
       <form id="claim" autocomplete="off">
         <label for="phone">Mobile number</label>
